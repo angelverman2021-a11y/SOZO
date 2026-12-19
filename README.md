@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/branding/sozo-logo.png" alt="SOZO – Help. Connect. Recover." width="220" />
+  <img src="assets/branding/sozo-banner.jpg" alt="SOZO – Help. Connect. Recover." width="100%" />
   <h1>SOZO – Help. Connect. Recover.</h1>
   <p><strong>Offline-First Disaster Resilience, Emergency Coordination, and Predictive Healthcare Logistics Platform</strong></p>
 </div>

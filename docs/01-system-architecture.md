@@ -1,7 +1,7 @@
 # 01 — Complete System Architecture
 
 <div align="center">
-  <img src="../assets/branding/sozo-logo.png" alt="SOZO Logo" width="140" />
+  <img src="../assets/branding/sozo-banner.jpg" alt="SOZO – Help. Connect. Recover." width="100%" />
 </div>
 
 ## 1. Architectural Vision
