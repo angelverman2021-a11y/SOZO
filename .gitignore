@@ -1,0 +1,39 @@
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Python / FastAPI / AI
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+ai/models/*.joblib
+ai/data/raw/
+
+# Flutter / Dart / Mobile
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+*.iml
+
+# Node / Dashboard
+dashboard/node_modules/
+dashboard/dist/
+
+# Databases & Logs
+*.sqlite
+*.db
+*.log
+logs/
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/

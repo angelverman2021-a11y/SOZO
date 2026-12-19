@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sozo.resilience/schemas/mesh-packet-v1.json",
+  "title": "SOZO Mesh Packet v1",
+  "type": "object",
+  "required": [
+    "version",
+    "packet_type",
+    "message_id",
+    "origin_device_id",
+    "ttl_hops",
+    "hop_count",
+    "expires_at",
+    "origin_created_at",
+    "urgency_hint",
+    "geohash_coarse",
+    "payload_encrypted",
+    "signature_hex"
+  ],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "packet_type": { "type": "string", "enum": ["SOS", "ACK", "STATUS_UPDATE", "FAMILY_PING"] },
+    "message_id": { "type": "string", "format": "uuid" },
+    "origin_device_id": { "type": "string", "minLength": 8, "maxLength": 128 },
+    "ttl_hops": { "type": "integer", "minimum": 0, "maximum": 16 },
+    "hop_count": { "type": "integer", "minimum": 0, "maximum": 16 },
+    "expires_at": { "type": "integer", "description": "Unix epoch seconds" },
+    "origin_created_at": { "type": "string", "format": "date-time" },
+    "urgency_hint": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"] },
+    "geohash_coarse": { "type": "string", "minLength": 4, "maxLength": 8 },
+    "payload_encrypted": { "type": "string", "description": "Base64 AES-256-GCM ciphertext" },
+    "signature_hex": { "type": "string", "description": "Ed25519 signature over canonical header + ciphertext" }
+  }
+}
