@@ -35,6 +35,11 @@ flowchart LR
         RELAY["Nearby Phones / Relay Nodes"]
     end
 
+    subgraph Sim["Independent Relay Simulator & Hardware Bridge"]
+        RSIM["Relay Simulator Engine (relay_simulator/)"]
+        LORA["Future Arduino / LoRa Serial Bridge"]
+    end
+
     subgraph Edge["Edge Bridge"]
         GW["SOZO Rescue Gateway Node"]
     end
@@ -62,6 +67,10 @@ flowchart LR
     Q --> MESH
     MESH <--> RELAY
     RELAY --> GW
+    Q -.->|Offline Simulation| RSIM
+    RSIM -->|MeshPacket v1| LORA
+    RSIM -->|POST /relay/ingest| API
+    LORA -.->|Serial / UART Frames| GW
     GW -->|HTTPS / Batch Sync| API
     API <--> DB
     API --> PRI
@@ -111,6 +120,7 @@ flowchart LR
 | `ai/` | Random Forest demand forecasting, shortage alerts, redistribution suggestions | **Medical diagnosis, clinical triage decisions, or drug prescription** |
 | `dashboard/` | Leaflet/OSM visualization, flood/road overlays, dispatch UI, shortage monitor | Direct database access or unauthenticated state mutation |
 | `integration/` | Gateway sync daemons, LoRa/Satellite adapters, end-to-end disaster simulator | Production UI rendering |
+| `relay_simulator/` | Independent multi-hop relay simulation (topology, latency, loss, TTL, dedup, `/relay/ingest`) | Backend DB persistence or mobile UI |
 
 ---
 

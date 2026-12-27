@@ -36,6 +36,7 @@ Authoritative DDL files:
 | Method | Endpoint | Description | Auth Role |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/v1/sync/batch` | Idempotent batch upload of mesh-relayed SOS packets | `gateway`, `volunteer` |
+| `POST` | `/relay/ingest` | Ingest `MeshPacketV1` (`packet_schema.json`) batches from Relay Simulator / Gateways | `gateway`, `simulator` |
 | `GET` | `/api/v1/sync/ack` | Pull pending downlink ACK / status updates for mesh broadcast | `gateway`, `volunteer` |
 
 ### 2.3 Medical Inventory, Resource Matching & AI Forecasting

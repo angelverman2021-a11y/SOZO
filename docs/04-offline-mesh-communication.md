@@ -62,3 +62,11 @@ sequenceDiagram
 | **Battery Consumption** | Continuous BLE scanning and Wi-Fi Direct drain battery rapidly during power outages. | Adaptive duty-cycling (e.g., 2s scan / 10s sleep) and automatic relay throttling below 20% battery. |
 | **Relay Node Density** | Sparse rural/flooded areas may have no nearby phones within 30–100m BLE range. | Deploy mobile **SOZO Gateway Nodes** on rescue boats, drones, or relief vehicles. |
 | **Need for LoRa / Satellite** | BLE/Wi-Fi Direct cannot bridge multi-kilometer dead zones. | `integration/` defines a **LoRa / Satellite Gateway Adapter** that bridges compact SOS frames over sub-GHz LoRa (2–10 km) or Starlink/Iridium backhaul. |
+
+---
+
+## 4. Independent Relay Simulator & Hardware Readiness
+To validate multi-hop routing, latency, packet loss, hop limits (`ttl_hops`), and `seen_messages` duplicate suppression without physical devices, SOZO includes an independent [`relay_simulator/`](../relay_simulator/README.md) package:
+- **Shared Schema**: Uses `MeshPacket` aligned 1-to-1 with [`mesh/protocol/packet_schema.json`](../mesh/protocol/packet_schema.json).
+- **Backend Integration**: Gateways in the simulator flush delivered packets to `POST /relay/ingest` via `HttpRelayIngestTransport`.
+- **Arduino / LoRa Bridge Readiness**: `HardwareBridgeTransport` implements the same `GatewayTransport` interface, encoding packets into newline-delimited serial frames (`SOZO_FRAME_V1:<json>\n`) for future UART/LoRa hardware integration.

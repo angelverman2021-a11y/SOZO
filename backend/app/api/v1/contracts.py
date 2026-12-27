@@ -103,3 +103,46 @@ class DemandForecastRequest(BaseModel):
     horizon_hours: int = Field(default=24, ge=6, le=168)
     active_sos_in_catchment: int = Field(default=0, ge=0)
     avg_flood_severity: float = Field(default=0.0, ge=0.0, le=1.0)
+
+
+class MeshPacketType(str, Enum):
+    SOS = "SOS"
+    ACK = "ACK"
+    STATUS_UPDATE = "STATUS_UPDATE"
+    FAMILY_PING = "FAMILY_PING"
+
+
+class UrgencyHint(str, Enum):
+    CRITICAL = "CRITICAL"
+    HIGH = "HIGH"
+    MEDIUM = "MEDIUM"
+    LOW = "LOW"
+
+
+class MeshPacketV1(BaseModel):
+    """Shared Mesh Packet v1 contract matching `mesh/protocol/packet_schema.json`."""
+
+    version: int = Field(default=1, ge=1, le=1)
+    packet_type: MeshPacketType
+    message_id: UUID
+    origin_device_id: str = Field(min_length=8, max_length=128)
+    ttl_hops: int = Field(ge=0, le=16)
+    hop_count: int = Field(ge=0, le=16)
+    expires_at: int = Field(ge=0)
+    origin_created_at: datetime
+    urgency_hint: UrgencyHint
+    geohash_coarse: str = Field(min_length=4, max_length=8)
+    payload_encrypted: str = Field(min_length=1)
+    signature_hex: str = Field(min_length=1)
+
+
+class RelayIngestRequest(BaseModel):
+    gateway_id: str = Field(min_length=3, max_length=64)
+    packets: list[MeshPacketV1] = Field(max_length=200)
+
+
+class RelayIngestResponse(BaseModel):
+    gateway_id: str
+    accepted_ids: list[UUID]
+    duplicate_ids: list[UUID]
+    rejected: list[dict[str, str]]

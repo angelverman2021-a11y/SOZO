@@ -9,12 +9,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.contracts import (
     GatewaySyncBatchRequest,
     GatewaySyncBatchResponse,
+    RelayIngestRequest,
+    RelayIngestResponse,
     RequestStatus,
     SosCreateRequest,
     SosCreateResponse,
 )
 from app.core.config import settings
 from app.services.priority_engine import TriageInput, compute_priority
+from app.services.relay_ingest import RelayIngestService
 
 app = FastAPI(
     title="SOZO – Help. Connect. Recover. API",
@@ -80,4 +83,20 @@ async def sync_batch_preview(payload: GatewaySyncBatchRequest) -> GatewaySyncBat
         accepted_ids=accepted,
         duplicate_ids=[],
         rejected=[],
+    )
+
+
+relay_ingest_service = RelayIngestService()
+
+
+@app.post("/relay/ingest", response_model=RelayIngestResponse, tags=["Relay Ingest"])
+@app.post(f"{settings.sozo_api_prefix}/relay/ingest", response_model=RelayIngestResponse, tags=["Relay Ingest"])
+async def relay_ingest(payload: RelayIngestRequest) -> RelayIngestResponse:
+    """
+    Ingest MeshPacket v1 batches from Rescue Gateways, the Relay Simulator, or
+    future Arduino/LoRa hardware bridges with idempotent message_id deduplication.
+    """
+    return relay_ingest_service.ingest_batch(
+        gateway_id=payload.gateway_id,
+        packets=payload.packets,
     )

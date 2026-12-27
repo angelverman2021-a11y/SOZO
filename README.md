@@ -48,6 +48,7 @@ For complete sequence diagrams, module boundaries, and security architecture, se
 | Offline BLE & Wi-Fi Direct Mesh | [`mesh/`](mesh/README.md) | **Planned** (Packet schema & protocol spec) | [Offline Mesh Design](docs/04-offline-mesh-communication.md) |
 | Local SQLite Storage & SOS Queue | [`database/sqlite/`](database/sqlite/local_schema.sql) | **Schema Defined** (SQL DDL ready) | [Database & API Design](docs/03-database-and-api-design.md) |
 | Gateway & Offline-to-Online Sync | [`integration/`](integration/README.md) | **Planned** (Sync contract & bridge spec) | [Offline Mesh Design](docs/04-offline-mesh-communication.md) |
+| Offline Relay Simulator | [`relay_simulator/`](relay_simulator/README.md) | **Implemented** (Multi-hop engine, topology, `/relay/ingest`, LoRa bridge stub) | [Relay Simulator](relay_simulator/README.md) |
 | Python FastAPI Backend | [`backend/`](backend/README.md) | **Scaffolded** (Entrypoint, Pydantic contracts, stubs) | [Database & API Design](docs/03-database-and-api-design.md) |
 | PostgreSQL + PostGIS Database | [`database/migrations/`](database/migrations/001_initial_schema.sql) | **Schema Defined** (9-table PostGIS DDL) | [Database & API Design](docs/03-database-and-api-design.md) |
 | SOS Priority & Triage Engine | [`backend/app/services/priority_engine.py`](backend/app/services/priority_engine.py) | **Interface & Formula Scaffolded** | [System Architecture](docs/01-system-architecture.md) |
@@ -72,6 +73,7 @@ SOZO/
 ├── ai/                         # Scikit-learn Random Forest medicine demand forecasting pipeline
 ├── dashboard/                  # GIS Rescue Command Dashboard (Leaflet + OpenStreetMap)
 ├── integration/                # Gateway sync bridges (LoRa/Satellite/HTTP) & disaster simulator
+├── relay_simulator/            # Independent offline multi-hop Relay Simulator & /relay/ingest client
 ├── database/                   # PostgreSQL + PostGIS migrations, SQLite local schema, dev seeds
 ├── tests/                      # Unit, contract, mesh simulation, AI evaluation, and E2E test suites
 ├── .env.example                # Environment variable template
