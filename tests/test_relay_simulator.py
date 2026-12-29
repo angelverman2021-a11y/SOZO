@@ -16,6 +16,7 @@ from relay_simulator import (
     MeshPacket,
     NetworkTopology,
     NodeRole,
+    RelayNode,
     RelaySimulatorEngine,
     build_linear_topology,
 )
@@ -198,6 +199,22 @@ class TestRelaySimulator(unittest.TestCase):
         self.assertTrue(frame.endswith("\n"))
         decoded = json.loads(frame[len("SOZO_FRAME_V1:") :].strip())
         self.assertEqual(decoded["message_id"], pkt.message_id)
+
+    def test_invalid_packet_and_node_queueing_hop_count(self) -> None:
+        relay = RelayNode("relay-q-1", NodeRole.RELAY)
+        bad_pkt = make_packet(ttl_hops=20)  # Exceeds max 16
+        bad_outcome = relay.receive(bad_pkt, now_epoch=1_700_000_000)
+        self.assertFalse(bad_outcome.accepted)
+        self.assertTrue(bad_outcome.reason.startswith("INVALID:"))
+        self.assertEqual(len(relay.outbound_queue), 0)
+
+        good_pkt = make_packet(ttl_hops=4)
+        good_outcome = relay.receive(good_pkt, now_epoch=1_700_000_000)
+        self.assertTrue(good_outcome.accepted)
+        self.assertEqual(len(relay.outbound_queue), 1)
+        queued = relay.outbound_queue[0]
+        self.assertEqual(queued.ttl_hops, 3)
+        self.assertEqual(queued.hop_count, 1)
 
 
 if __name__ == "__main__":
